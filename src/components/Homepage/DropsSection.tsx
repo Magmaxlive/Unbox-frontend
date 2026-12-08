@@ -24,7 +24,7 @@ function DropsSection() {
         
 
         {/* lg+ static grid */}
-        <div className="hidden lg:grid grid-cols-5 gap-5">
+        <div className="hidden lg:grid grid-cols-4 gap-5">
           {sample.map((i, index) => (
             <VideoCard key={index} category={i.category} title={i.title} location={i.location} time={i.time} image={i.image} />
           ))}

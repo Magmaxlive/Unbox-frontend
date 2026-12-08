@@ -42,12 +42,12 @@ export const sample: Drop[] = [
         image: '/images/p4.webp',
         duration: '0:60',
     },
-    {
-        category: 'fashion',
-        title: 'Streetwear from Porirua is landing on Paris runways',
-        location: 'Porirua',
-        time: '2 d ago',
-        image: '/images/p1.webp',
-        duration: '0:60',
-    },
+    // {
+    //     category: 'fashion',
+    //     title: 'Streetwear from Porirua is landing on Paris runways',
+    //     location: 'Porirua',
+    //     time: '2 d ago',
+    //     image: '/images/p1.webp',
+    //     duration: '0:60',
+    // },
 ]
