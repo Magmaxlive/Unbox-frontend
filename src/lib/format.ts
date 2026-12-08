@@ -23,3 +23,13 @@ export function timeAgo(iso: string): string {
     timeZone: 'Pacific/Auckland',
   })
 }
+
+
+export function formatDate(iso:string): string {
+    return new Date(iso).toLocaleDateString('en-NZ' , {
+        day : 'numeric',
+        month : 'short',
+        year : 'numeric',
+        timeZone: 'Pacific/Auckland',
+    })
+}

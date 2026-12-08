@@ -1,4 +1,5 @@
 import 'server-only'
+import { notFound } from 'next/navigation'
 
 const BASE = process.env.UNBOX_API_URL
 const KEY = process.env.PUBLIC_SITE_API_KEY
@@ -40,6 +41,11 @@ export type Paginated<T> = {
     next : string | null
     previous : string | null
     results : T[]
+}
+
+export function orNotFound(error: unknown): never {
+    if (error instanceof ApiError && error.status === 404) notFound()
+    throw error
 }
 
 export const PAGE_SIZE = 12
