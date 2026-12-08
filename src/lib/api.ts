@@ -34,3 +34,12 @@ export async function publicFetch<T>(
     if (!res.ok) throw new ApiError(res.status, `API ${res.status} for ${path}`)
     return res.json() as Promise<T>
 }
+
+export type Paginated<T> = {
+    count : number
+    next : string | null
+    previous : string | null
+    results : T[]
+}
+
+export const PAGE_SIZE = 12
