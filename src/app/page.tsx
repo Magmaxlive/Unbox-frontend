@@ -6,14 +6,17 @@ import SixtysecondsSection from "@/components/Homepage/SixtysecondsSection";
 import StoriesSection from "@/components/Homepage/StoriesSection";
 import TopicsSection from "@/components/Homepage/TopicsSection";
 import Image from "next/image";
+import { publicFetch } from "@/lib/api";
+import type { HomeResponse } from "@/types/api";
 
-export default function Home() {
+export default async function Home() {
+  const home = await publicFetch<HomeResponse>('home/',{tags:['home']});
   return (
     <div>
       <HeroSection/>
       <MarqueeSection/>
-      <DropsSection/>
-      <TopicsSection/>
+      <DropsSection videos={home.latest_videos.slice(0,4)} />
+      <TopicsSection categories={home.categories} />
       <SixtysecondsSection/>
       <StoriesSection/>
       <ContactSection/>
