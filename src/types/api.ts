@@ -75,3 +75,12 @@ export type VideoDetailResponse = {
     video : PublicVideoDetail
     related : PublicVideo[]
 }
+
+export type Paginated<T> = {
+    count : number
+    next : string | null
+    previous : string | null
+    results : T[]
+}
+
+export const PAGE_SIZE = 12

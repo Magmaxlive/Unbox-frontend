@@ -36,16 +36,10 @@ export async function publicFetch<T>(
     return res.json() as Promise<T>
 }
 
-export type Paginated<T> = {
-    count : number
-    next : string | null
-    previous : string | null
-    results : T[]
-}
+
 
 export function orNotFound(error: unknown): never {
     if (error instanceof ApiError && error.status === 404) notFound()
     throw error
 }
 
-export const PAGE_SIZE = 12
