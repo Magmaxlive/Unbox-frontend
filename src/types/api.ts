@@ -52,3 +52,26 @@ export type HomeResponse = {
     latest_blogs : PublicBlog[]
     categories : PublicCategoryWithCounts[]
 }
+
+export type VideoPlayer = 
+    | {
+        type : 'file'
+        mp4_url : string
+        poster_url : string | null
+        width : number | null
+        height : number | null
+     }
+    | { type : 'embed' ; provider : string; url : string }
+
+
+export type PublicVideoDetail = PublicVideo & {
+    description : string
+    player : VideoPlayer | null
+    updated_at : string
+}
+
+
+export type VideoDetailResponse = {
+    video : PublicVideoDetail
+    related : PublicVideo[]
+}
