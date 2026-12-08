@@ -62,7 +62,7 @@ console.log(category?.text_color_hex);
             </div>
 
             <div className="relative flex flex-col gap-2">
-                <h3 className="text-white font-heading uppercase text-lg leading-tight">{video.title}</h3>
+                <h3 className="text-white font-heading uppercase text leading-tight">{video.title}</h3>
                 <p className="text-white/70 text-xs">
                     {video.contributor_name} · {timeAgo(video.published_at)}
                 </p>
