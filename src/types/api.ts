@@ -1,0 +1,54 @@
+export type MediaImage = {
+    id: string
+    url: string
+    thumbnail_url : string
+    width : number | null
+    height : number | null
+    alt_text : string
+}
+
+export type PublicCategory = {
+    name: string
+    slug : string
+    color_hex : string
+    text_color_hex : string
+
+}
+
+export type PublicCategoryWithCounts = PublicCategory & {
+    video_count : number
+    blog_count : number
+    color_name : string
+    description : string
+}
+
+export type PublicVideo = {
+    slug : string
+    title : string
+    summary : string
+    duration : string | null
+    source_type : 'upload' | 'embed'
+    provider : string
+    is_vertical : boolean
+    thumbnail : MediaImage | null
+    category : PublicCategory | null
+    contributor_name : string
+    published_at : string
+}
+
+export type PublicBlog = {
+    slug : string
+    title : string
+    excerpt : string
+    cover_image : MediaImage | null
+    category : PublicCategory | null
+    contributor_name : string
+    published_at : string
+    reading_minutes : number
+}
+
+export type HomeResponse = {
+    latest_videos : PublicVideo[]
+    latest_blogs : PublicBlog[]
+    categories : PublicCategoryWithCounts[]
+}
