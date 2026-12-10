@@ -5,6 +5,7 @@ type Props = {
     page : number
     totalPages : number
     params?: Record<string, string | undefined>
+    tone ? : 'dark' | 'light'
 }
 
 function buildHref(basePath: string, params: Props['params'], page: number) {
@@ -17,10 +18,11 @@ function buildHref(basePath: string, params: Props['params'], page: number) {
   return qs ? `${basePath}?${qs}` : basePath
 }
 
-const Pagination = ({ basePath,page,totalPages,params }:Props) => {
+const Pagination = ({ basePath,page,totalPages,params,tone }:Props) => {
     if (totalPages <= 1) return null
 
     const button = 'bg-violet px-5 py-2.5 font-heading uppercase tracking-wider text-white text-sm'
+    const label = tone === 'light' ? 'text-ink/60' : 'text-soft'
 
   return (
     <nav aria-label="Pagination" className="flex items-center justify-between gap-4 pt-4">
