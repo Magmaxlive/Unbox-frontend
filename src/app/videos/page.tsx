@@ -33,7 +33,7 @@ async function page({searchParams}: Props) {
 
   return (
     <div className="bg-ink px-8 py-20 min-h-screen">
-        <div className="flex flex-col max-w-7xl mx-auto gap-8">
+        <div className="flex flex-col w-full max-w-7xl mx-auto gap-8">
             <SectionHeading
                 eyebrow="Videos"
                 eyebrowBg="bg-volt"
@@ -55,7 +55,7 @@ async function page({searchParams}: Props) {
             {data.results.length === 0 ? (
                 <p className="text-soft py-10">No videos here yet. Check back soon.</p>
             ) : (
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                     {data.results.map((video)=>(
                         <VideoCard key={video.slug} video={video} />
                     ))}

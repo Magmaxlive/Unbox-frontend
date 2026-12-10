@@ -4,8 +4,9 @@ type HeaderLink = {
 }
 
 export const headerLinks : HeaderLink[] = [
-    { label :'today',link:'#today'},
-    { label :'topics',link:'#topics'},
-    { label :'the 60s rule',link:'#60s'},
-    { label :"who it's for",link:'#who'},
+    {label : 'home',link:'/'},
+    { label :'drops',link:'/#drops'},
+    { label :'topics',link:'/#topics'},
+    { label :'the 60s rule',link:'/#60s'},
+    { label :"stories",link:'/#stories'},
 ]

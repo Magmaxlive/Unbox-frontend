@@ -12,7 +12,7 @@ type Props = {
 
 function DropsSection( {videos} : Props) {
   return (
-    <div className='bg-ink px-8 py-20 scroll-mt-25' id='today'>
+    <div className='bg-ink px-8 py-20 scroll-mt-25' id='drops'>
       <div className="flex flex-col max-w-7xl mx-auto gap-8">
         
             <SectionHeading eyebrow="Today's drops"

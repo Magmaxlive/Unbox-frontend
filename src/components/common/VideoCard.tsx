@@ -17,7 +17,7 @@ console.log(category?.color_hex);
 console.log(category?.text_color_hex);
     return (
         <Link 
-            href={`videos/${video.slug}`}
+            href={`/videos/${video.slug}`}
           className="group relative flex flex-col justify-between aspect-[9/16] p-4 bg-ink bg-cover bg-center overflow-hidden cursor-pointer"
           style={category ? { backgroundColor: category.color_hex } : undefined}
         >
