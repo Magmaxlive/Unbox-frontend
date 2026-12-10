@@ -58,15 +58,16 @@ function DropsSection( {videos} : Props) {
 
             <Link
               href="/videos"
-              className="w-fit bg-violet text-sm self-center px-6 py-3 font-heading uppercase tracking-wider text-white hover:bg-violet-deep"
+              className="w-fit mt-2 bg-violet text-sm self-center px-6 py-3 font-heading uppercase tracking-wider text-white hover:bg-violet-deep"
             >
               See all videos
             </Link>
 
-        <div className="flex justify-between md:flex-row flex-col gap-4">
+        {/* <div className="flex justify-between md:flex-row flex-col gap-4">
           <p className="text-soft/80 text-sm">One drop a day, every day. Here's this week:</p>
           <WeeksCard/>
-        </div>
+        </div> */}
+
       </div>
     </div>
   )

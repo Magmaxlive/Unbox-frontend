@@ -33,3 +33,12 @@ export function formatDate(iso:string): string {
         timeZone: 'Pacific/Auckland',
     })
 }
+
+
+/** "3 videos · 1 blog"; leaves out a zero count. */
+export function formatCounts(videos: number, blogs: number): string {
+  const parts: string[] = []
+  if (videos) parts.push(`${videos} ${videos === 1 ? 'video' : 'videos'}`)
+  if (blogs) parts.push(`${blogs} ${blogs === 1 ? 'blog' : 'blogs'}`)
+  return parts.join(' · ')
+}

@@ -8,5 +8,5 @@ export const headerLinks : HeaderLink[] = [
     { label :'drops',link:'/#drops'},
     { label :'topics',link:'/#topics'},
     { label :'the 60s rule',link:'/#60s'},
-    { label :"stories",link:'/#stories'},
+    { label :"blogs",link:'/#blogs'},
 ]

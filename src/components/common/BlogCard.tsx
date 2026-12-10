@@ -31,7 +31,7 @@ function BlogCard({blog}:{blog:PublicBlog}) {
         </div>
 
         <div className="flex flex-col gap-2">
-            <h3 className="font-heading text-xl uppercase leading-tight text-ink group-hover:text-violet-deep">
+            <h3 className="font-heading text-base uppercase leading-tight text-ink group-hover:text-violet-deep">
                 {blog.title}
             </h3>
 
