@@ -84,3 +84,13 @@ export type Paginated<T> = {
 }
 
 export const PAGE_SIZE = 12
+
+export type PublicBlogDetail = PublicBlog & {
+    content : string
+    updated_at : string
+}
+
+export type BlogDetailResponse = {
+    blog : PublicBlogDetail
+    related : PublicBlog[]
+}
