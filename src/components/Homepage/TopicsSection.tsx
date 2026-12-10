@@ -32,7 +32,7 @@ function TopicsSection({ categories }: Props) {
                     eyebrowColor={c.text_color_hex}
                     titleColor={c.text_color_hex}
                     descriptionColor={c.text_color_hex}
-                    link={`/categories/${c.slug}`}
+                    link={`/topics/${c.slug}`}
                 />
             ))}
 
