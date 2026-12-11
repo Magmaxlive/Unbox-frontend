@@ -1,6 +1,5 @@
 import React from 'react'
 import SectionHeading from '../common/SectionHeading'
-import StoryCard from '../common/StoryCard';
 import BlogCard from '../common/BlogCard';
 import type { PublicBlog } from '@/types/api';
 import Link from 'next/link';

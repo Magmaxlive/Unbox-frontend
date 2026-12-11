@@ -10,3 +10,5 @@ export const INDEXING_ALLOWED = process.env.ALLOW_INDEXING === 'true'
 
 export const absoluteUrl = (path: string) =>
     `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`
+
+export const DASHBOARD_URL = (process.env.NEXT_PUBLIC_DASHBOARD_URL ?? 'http://localhost:5173').replace(/\/$/, '')

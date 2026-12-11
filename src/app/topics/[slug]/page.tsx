@@ -89,7 +89,7 @@ export default async function CategoryPage({ params }: Props) {
                 </Link>
               )}
             </div>
-            <div className="grid grid-cols-2 gap-5 tablet:grid-cols-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 tablet:grid-cols-4">
               {videos.results.slice(0, 4).map((video) => (
                 <VideoCard key={video.slug} video={video} />
               ))}

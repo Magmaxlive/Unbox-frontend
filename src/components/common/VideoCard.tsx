@@ -12,9 +12,6 @@ type Props = {
 function VideoCard({video}: Props) {
     const { category, thumbnail } = video
     const badge = formatDuration(video.duration) ?? video.provider
-    console.log(category);
-console.log(category?.color_hex);
-console.log(category?.text_color_hex);
     return (
         <Link 
             href={`/videos/${video.slug}`}

@@ -25,7 +25,7 @@ export default async function Home() {
               }}
             />
       <HeroSection/>
-      <MarqueeSection/>
+      <MarqueeSection categories={home.categories} />
       <DropsSection videos={home.latest_videos.slice(0,4)} />
       <TopicsSection categories={home.categories} />
       <SixtysecondsSection/>
