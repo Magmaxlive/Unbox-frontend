@@ -1,8 +1,11 @@
 import Link from 'next/link'
 import BlogCard from '@/components/common/BlogCard'
 import VideoCard from '@/components/common/VideoCard'
-import { orNotFound, publicFetch } from '@/lib/api'
+import { publicFetch } from '@/lib/api'
 import { formatCounts } from '@/lib/format'
+import type { Metadata } from 'next'
+import { getCategory } from '@/lib/data'
+import { seoFields } from '@/lib/seo'
 import type {
   Paginated,
   PublicBlog,
@@ -14,14 +17,30 @@ type Props = {
   params: Promise<{ slug: string }>
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const category = await getCategory(slug)
+  const s = seoFields({
+    title: category.name,
+    description:
+      category.description || `Videos and blogs on ${category.name} from across New Zealand.`,
+    path: `/topics/${slug}`,
+  })
+  return {
+    title: s.title,
+    description: s.description,
+    alternates: s.alternates,
+    twitter: s.twitter,
+    openGraph: { type: 'website', ...s.og },
+  }
+}
+
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params
   const q = encodeURIComponent(slug)
 
   const [category, videos, blogs] = await Promise.all([
-    publicFetch<PublicCategoryWithCounts>(`categories/${q}/`, {
-      tags: ['categories', `category:${slug}`],
-    }).catch(orNotFound),
+    getCategory(slug),
     publicFetch<Paginated<PublicVideo>>(`videos/?category=${q}`, { tags: ['videos'] }),
     publicFetch<Paginated<PublicBlog>>(`blogs/?category=${q}`, { tags: ['blogs'] }),
   ])
