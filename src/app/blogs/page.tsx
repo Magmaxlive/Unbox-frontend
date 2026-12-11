@@ -3,12 +3,28 @@ import BlogCard from '@/components/common/BlogCard'
 import CategoryChips from '@/components/common/CategoryChips'
 import Pagination from '@/components/common/Pagination'
 import { orNotFound, publicFetch } from '@/lib/api'
+import type { Metadata } from 'next'
+import { seoFields } from '@/lib/seo'
 import {
   PAGE_SIZE,
   type Paginated,
   type PublicBlog,
   type PublicCategoryWithCounts,
 } from '@/types/api'
+
+const s = seoFields({
+  title : 'Blogs',
+  description : 'The latest blogs from out contributors accross New Zealand.',
+  path : '/blogs'
+})
+
+export const metadata: Metadata = {
+  title : s.title,
+  description : s.description,
+  alternates : s.alternates,
+  twitter : s.twitter,
+  openGraph : { type : 'website', ...s.og }
+}
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>

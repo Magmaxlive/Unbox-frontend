@@ -15,15 +15,15 @@ function DropsSection( {videos} : Props) {
     <div className='bg-ink px-8 py-20 scroll-mt-25' id='drops'>
       <div className="flex flex-col max-w-7xl mx-auto gap-8">
         
-            <SectionHeading eyebrow="Today's drops"
+          <SectionHeading eyebrow="Latest drops"
             eyebrowBg='bg-volt'
             main={
                 <div className='text-white'>
-                    Five stories.<br/>
-                    <span className='text-volt'>Five minutes.</span>
+                    Fresh drops.<br/>
+                    <span className='text-volt'>Real stories.</span>
                 </div>
             }
-            description=" Every upload runs one minute. Tap a story to start its clock. This lineup is a sample of the daily format."
+            description="The newest videos from our contributors across New Zealand. Tap a story to watch."
             paraColor='text-soft'
              />
             
@@ -60,7 +60,7 @@ function DropsSection( {videos} : Props) {
               href="/videos"
               className="w-fit mt-2 bg-violet text-sm self-center px-6 py-3 font-heading uppercase tracking-wider text-white hover:bg-violet-deep"
             >
-              See all videos
+              See all drops
             </Link>
 
         {/* <div className="flex justify-between md:flex-row flex-col gap-4">
