@@ -3,8 +3,31 @@ import type { ReactNode } from 'react'
 import VideoCard from '@/components/common/VideoCard'
 import VideoPlayer from '@/components/videos/VideoPlayer'
 import { orNotFound, publicFetch } from '@/lib/api'
-import { formatDate, formatDuration } from '@/lib/format'
-import type { PublicVideoDetail, VideoDetailResponse } from '@/types/api'
+import { formatDate, formatDuration,isoDuration } from '@/lib/format'
+import type { PublicVideoDetail } from '@/types/api'
+import type { Metadata } from 'next'
+import JsonLd from '@/components/seo/JsonLd'
+import { getVideo } from '@/lib/data'
+import { SITE_NAME,absoluteUrl } from '@/lib/site'
+import { seoFields } from '@/lib/seo'
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const { video } = await getVideo(slug)
+  const s = seoFields({
+    title: video.title,
+    description: video.summary || video.title,
+    path: `/videos/${slug}`,
+    image: video.thumbnail?.url,
+  })
+  return {
+    title: s.title,
+    description: s.description,
+    alternates: s.alternates,
+    twitter: s.twitter,
+    openGraph: { type: 'video.other', ...s.og },
+  }
+}
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -47,10 +70,7 @@ function Frame({ children }: { children: ReactNode }) {
 
 export default async function VideoPage({ params }: Props) {
   const { slug } = await params
-  const { video, related } = await publicFetch<VideoDetailResponse>(
-    `videos/${encodeURIComponent(slug)}/`,
-    { tags: ['videos', `video:${slug}`] },
-  ).catch(orNotFound)
+  const { video, related } = await getVideo(slug)
 
   const { category } = video
   const categoryHref = category
@@ -92,6 +112,22 @@ export default async function VideoPage({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-ink px-8 py-12">
+            <JsonLd
+              data={{
+                '@context': 'https://schema.org',
+                '@type': 'VideoObject',
+                name: video.title,
+                description: video.description || video.summary || video.title,
+                thumbnailUrl: video.thumbnail ? [video.thumbnail.url] : undefined,
+                uploadDate: video.published_at,
+                duration: isoDuration(video.duration),
+                contentUrl: video.player?.type === 'file' ? video.player.mp4_url : undefined,
+                embedUrl: video.player?.type === 'embed' ? video.player.url : undefined,
+                url: absoluteUrl(`/videos/${slug}`),
+                author: { '@type': 'Person', name: video.contributor_name },
+                publisher: { '@type': 'Organization', name: SITE_NAME },
+              }}
+            />
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-16">
         {video.is_vertical ? (
           // vertical: player at phone width, details beside it on large screens
