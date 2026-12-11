@@ -1,20 +1,44 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import BlogCard from '@/components/common/BlogCard'
-import { orNotFound, publicFetch } from '@/lib/api'
+import type { Metadata } from 'next'
+import JsonLd from '@/components/seo/JsonLd'
+import { getBlog } from '@/lib/data'
 import { formatDate } from '@/lib/format'
-import type { BlogDetailResponse } from '@/types/api'
+import { seoFields } from '@/lib/seo'
+import { SITE_NAME,absoluteUrl } from '@/lib/site'
 
 type Props = {
   params: Promise<{ slug: string }>
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const { blog } = await getBlog(slug)
+  const s = seoFields({
+    title: blog.title,
+    description: blog.excerpt || blog.title,
+    path: `/blogs/${slug}`,
+    image: blog.cover_image?.url,
+  })
+  return {
+    title: s.title,
+    description: s.description,
+    alternates: s.alternates,
+    twitter: s.twitter,
+    openGraph: {
+      type: 'article',
+      ...s.og,
+      publishedTime: blog.published_at,
+      modifiedTime: blog.updated_at,
+      authors: [blog.contributor_name],
+    },
+  }
+}
+
 export default async function BlogPage({ params }: Props) {
   const { slug } = await params
-  const { blog, related } = await publicFetch<BlogDetailResponse>(
-    `blogs/${encodeURIComponent(slug)}/`,
-    { tags: ['blogs', `blog:${slug}`] },
-  ).catch(orNotFound)
+  const { blog, related } = await getBlog(slug)
 
   const { category, cover_image } = blog
   const categoryHref = category
@@ -23,6 +47,20 @@ export default async function BlogPage({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-white px-8 py-12 text-ink">
+            <JsonLd
+              data={{
+                '@context': 'https://schema.org',
+                '@type': 'Article',
+                headline: blog.title,
+                description: blog.excerpt || undefined,
+                image: blog.cover_image ? [blog.cover_image.url] : undefined,
+                datePublished: blog.published_at,
+                dateModified: blog.updated_at,
+                author: { '@type': 'Person', name: blog.contributor_name },
+                publisher: { '@type': 'Organization', name: SITE_NAME },
+                mainEntityOfPage: absoluteUrl(`/blogs/${slug}`),
+              }}
+            />
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-16">
         <article className="mx-auto flex w-full max-w-7xl flex-col gap-8">
           <Link
