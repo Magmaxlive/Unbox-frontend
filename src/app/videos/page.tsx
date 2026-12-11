@@ -3,12 +3,28 @@ import VideoCard from "@/components/common/VideoCard"
 import CategoryChips from "@/components/common/CategoryChips"
 import Pagination from "@/components/common/Pagination"
 import { publicFetch,orNotFound } from "@/lib/api"
+import type { Metadata } from "next"
+import { seoFields } from "@/lib/seo"
 import { 
     PAGE_SIZE,
     type Paginated, 
     type PublicCategoryWithCounts,
     type PublicVideo
 } from "@/types/api"
+
+const s = seoFields({
+    title : 'Videos',
+    description : 'The latest videos from our contributors accross New Zealand.',
+    path : '/videos'
+})
+
+export const metadata : Metadata = {
+    title : s.title,
+    description : s.description,
+    alternates : s.alternates,
+    twitter : s.twitter,
+    openGraph : { type : 'website', ...s.og }
+}
 
 type Props = {
     searchParams : Promise<Record<string,string | string[] | undefined>>
