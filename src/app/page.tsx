@@ -18,7 +18,7 @@ export default async function Home() {
       <DropsSection videos={home.latest_videos.slice(0,4)} />
       <TopicsSection categories={home.categories} />
       <SixtysecondsSection/>
-      <StoriesSection/>
+      <StoriesSection  blogs={home.latest_blogs.slice(0,3)} />
       <ContactSection/>
     </div>
   );
