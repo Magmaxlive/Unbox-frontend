@@ -42,3 +42,12 @@ export function formatCounts(videos: number, blogs: number): string {
   if (blogs) parts.push(`${blogs} ${blogs === 1 ? 'blog' : 'blogs'}`)
   return parts.join(' · ')
 }
+
+
+/** "20.29" → "PT0M20S" (ISO 8601, for structured data). */
+export function isoDuration(value: string | null): string | undefined {
+  if (!value) return undefined
+  const total = Math.round(Number.parseFloat(value))
+  if (!Number.isFinite(total) || total <= 0) return undefined
+  return `PT${Math.floor(total / 60)}M${total % 60}S`
+}
