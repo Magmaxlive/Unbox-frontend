@@ -2,6 +2,7 @@ import React from 'react'
 import SectionHeading from '../common/SectionHeading'
 import Image from 'next/image'
 import { DASHBOARD_URL } from '@/lib/site'
+import Link from 'next/link'
 
 const steps = [
   {
@@ -67,6 +68,12 @@ function ContactSection() {
             >
               Already a contributor? Log in
             </a>
+          <Link
+            href="/guidelines"
+            className="text-sm text-soft underline underline-offset-4 hover:text-volt"
+          >
+            Read the contributor guidelines
+          </Link>
           </div>
         </div>
       </div>

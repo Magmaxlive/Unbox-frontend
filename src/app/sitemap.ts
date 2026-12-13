@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { publicFetch } from '@/lib/api'
 import { absoluteUrl } from '@/lib/site'
+import { GUIDELINES_APPROVED } from '@/data/guidelines'
 
 export const revalidate = 3600
 
@@ -15,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl('/') },
     { url: absoluteUrl('/videos') },
     { url: absoluteUrl('/blogs') },
+     ...(GUIDELINES_APPROVED ? [{ url: absoluteUrl('/guidelines') }] : []),
   ]
 
   try {

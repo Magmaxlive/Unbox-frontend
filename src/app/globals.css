@@ -112,12 +112,13 @@ html {
 .blog-content h2,
 .blog-content h3,
 .blog-content h4 {
-  font-family: var(--font-heading, "Brachial", "Arial Black", sans-serif);
-  text-transform: uppercase;
+  font-weight: 900;
+  -webkit-text-stroke: 0.5px currentColor;
+  text-transform: capitalize;
   line-height: 1.2;
   color: #111111;
 }
-.blog-content h2 { font-size: 1.5rem; margin-top: 2em; }
+.blog-content h2 { font-size: 1.75rem; margin-top: 2em; }
 .blog-content h3 { font-size: 1.35rem; margin-top: 1.75em; }
 .blog-content h4 { font-size: 1.1rem; margin-top: 1.5em; }
 .blog-content a {
