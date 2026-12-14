@@ -26,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
     return [
       ...pages,
-      ...data.categories.map((c) => ({ url: absoluteUrl(`/categories/${c.slug}`) })),
+      ...data.categories.map((c) => ({ url: absoluteUrl(`/topics/${c.slug}`) })),
       ...data.videos.map((v) => ({
         url: absoluteUrl(`/videos/${v.slug}`),
         lastModified: new Date(v.updated_at),

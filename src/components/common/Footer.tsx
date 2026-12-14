@@ -20,12 +20,13 @@ function Footer() {
 
         <div className="flex flex-wrap gap-10 justify-between">
             <p className="text-white  font-semibold text-sm">
-                New Zeland Media House . unbox.live
+                New Zealand Media House . unbox.live
             </p>
             <div className="flex flex-wrap gap-5">
                 {headerLinks.map((i,index)=>(
                     <Link key={index} href={i.link} className='text-white text-sm underline underline-offset-6 capitalize cursor-pointer font-medium'>{i.label}</Link>
                 ))}
+                <Link href='/guidelines' className='text-white text-sm underline underline-offset-6 capitalize cursor-pointer font-medium'>contributor guidelines</Link>
             </div>
         </div>
 
