@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "d3id5f0aa6row4.cloudfront.net" },
+      { protocol: "https", hostname: "d19xm4fqewnftv.cloudfront.net" },
     ],
   },
 
