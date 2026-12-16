@@ -31,7 +31,7 @@ function DropsSection( {videos} : Props) {
 
         {/* lg+ static grid */}
         {videos.length === 0 ? (
-            <p className="text-soft py-10">New stories are on the way. Check back soon.</p>
+            <p className="text-soft text-center py-10">New stories are on the way. Check back soon.</p>
         ) : (
             <>
             </>

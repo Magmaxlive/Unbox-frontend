@@ -69,7 +69,7 @@ async function page({searchParams}: Props) {
             />
 
             {data.results.length === 0 ? (
-                <p className="text-soft py-10">No videos here yet. Check back soon.</p>
+                <p className="text-soft text-center py-10">No videos here yet. Check back soon.</p>
             ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                     {data.results.map((video)=>(
