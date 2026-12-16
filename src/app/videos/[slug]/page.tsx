@@ -98,7 +98,7 @@ export default async function VideoPage({ params }: Props) {
           {category.name}
         </Link>
       )}
-      <h1 className="font-heading text-3xl uppercase leading-tight text-white md:text-4xl">
+      <h1 className="font-heading text-2xl uppercase leading-tight text-white md:text-4xl">
         {video.title}
       </h1>
     </div>
