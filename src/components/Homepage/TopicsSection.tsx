@@ -27,7 +27,7 @@ function TopicsSection({ categories }: Props) {
                     key={c.slug}
                     eyebrow={c.color_name || 'Topic'}
                     title={c.name}
-                    description={c.description || countsLine(c)}
+                    description={c.description || countsLine(c) || 'New stories coming soon.'}
                     bgColor={c.color_hex}
                     eyebrowColor={c.text_color_hex}
                     titleColor={c.text_color_hex}

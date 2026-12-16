@@ -20,6 +20,7 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const category = await getCategory(slug)
+  const isEmpty = category.video_count + category.blog_count === 0
   const s = seoFields({
     title: category.name,
     description:
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: s.alternates,
     twitter: s.twitter,
     openGraph: { type: 'website', ...s.og },
+    ...(isEmpty && { robots: { index: false, follow: true } }),
   }
 }
 
@@ -70,11 +72,49 @@ export default async function CategoryPage({ params }: Props) {
             <p className="max-w-2xl text-lg leading-relaxed opacity-90">{category.description}</p>
           )}
 
-          <p className="text-sm opacity-70">
-            {formatCounts(category.video_count, category.blog_count)}
-          </p>
+          {category.video_count + category.blog_count > 0 && (
+            <p className="text-sm opacity-70">
+              {formatCounts(category.video_count, category.blog_count)}
+            </p>
+          )}
+
+
         </div>
       </section>
+
+        {videos.count === 0 && blogs.count === 0 && (
+        <section className="bg-ink px-8 py-20">
+          <div className="mx-auto flex w-full max-w-3xl flex-col items-start gap-6">
+            <h2 className="font-heading text-2xl uppercase text-white md:text-3xl">
+              <span className="text-volt">Nothing here yet</span>
+            </h2>
+            <p className="text-lg leading-relaxed text-soft">
+              New {category.name} stories from across New Zealand are on the way. In the
+              meantime, have a look at what else is new.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/videos"
+                className="bg-violet px-6 py-3 font-heading text-sm uppercase tracking-wider text-white hover:opacity-90"
+              >
+                Browse videos
+              </Link>
+              <Link
+                href="/blogs"
+                className="bg-violet px-6 py-3 font-heading text-sm uppercase tracking-wider text-white hover:opacity-90"
+              >
+                Browse blogs
+              </Link>
+              <Link
+                href="/#topics"
+                className="border border-white/40 px-6 py-3 font-heading text-sm uppercase tracking-wider text-white hover:border-white"
+              >
+                All topics
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {videos.count > 0 && (
         <section className="bg-ink px-8 py-16">
