@@ -35,9 +35,9 @@ describe('publicFetch', () => {
     await expect(publicFetch('videos/')).rejects.toThrow(/UNBOX_API_URL/)
   })
 
-  it('does NOT send X-Unbox-Site-Key when PUBLIC_SITE_API_KEY is unset', async () => {
+  it('does NOT send X-Unbox-Site-Key when UNBOX_SITE_API_KEY is unset', async () => {
     process.env.UNBOX_API_URL = 'https://api.example.com'
-    delete process.env.PUBLIC_SITE_API_KEY
+    delete process.env.UNBOX_SITE_API_KEY
     fetchMock.mockResolvedValue(mockFetchResponse({ body: { ok: true } }))
     const { publicFetch } = await loadApi()
     await publicFetch('videos/')
@@ -45,9 +45,9 @@ describe('publicFetch', () => {
     expect(call[1].headers).not.toHaveProperty('X-Unbox-Site-Key')
   })
 
-  it('sends X-Unbox-Site-Key when PUBLIC_SITE_API_KEY is set', async () => {
+  it('sends X-Unbox-Site-Key when UNBOX_SITE_API_KEY is set', async () => {
     process.env.UNBOX_API_URL = 'https://api.example.com'
-    process.env.PUBLIC_SITE_API_KEY = 'secret-abc'
+    process.env.UNBOX_SITE_API_KEY = 'secret-abc'
     fetchMock.mockResolvedValue(mockFetchResponse({ body: { ok: true } }))
     const { publicFetch } = await loadApi()
     await publicFetch('videos/')

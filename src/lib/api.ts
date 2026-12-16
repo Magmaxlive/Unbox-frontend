@@ -2,7 +2,7 @@ import 'server-only'
 import { notFound } from 'next/navigation'
 
 const BASE = process.env.UNBOX_API_URL
-const KEY = process.env.PUBLIC_SITE_API_KEY
+const KEY = process.env.UNBOX_SITE_API_KEY
 
 export class ApiError extends Error {
     status : number
