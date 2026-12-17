@@ -1,8 +1,8 @@
 import React from 'react'
 type props = {
     eyebrow:string,
-    main:any,
-    description?:any,
+    main:React.ReactNode,
+    description?:React.ReactNode,
     eyebrowBg?:string,
     eyebrowColor?:string,
     paraColor?:string

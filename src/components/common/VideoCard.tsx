@@ -1,5 +1,6 @@
 import React from 'react'
 import Image from 'next/image'
+import ContentImage from './ContentImage'
 import { categoryColors } from '@/data/CategoryColors'
 import type { PublicVideo } from '@/types/api'
 import { formatDuration, timeAgo } from '@/lib/format'
@@ -18,15 +19,11 @@ function VideoCard({video}: Props) {
           className="group relative flex flex-col justify-between aspect-[9/16] p-4 bg-ink bg-cover bg-center overflow-hidden cursor-pointer"
           style={category ? { backgroundColor: category.color_hex } : undefined}
         >
-            {thumbnail && (
-                <Image
-                  src={thumbnail.url}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 100vw"
-                  className="object-cover"
-                />
-            )}
+            <ContentImage
+              image={thumbnail}
+              alt=""
+              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 100vw"
+            />
 
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
 

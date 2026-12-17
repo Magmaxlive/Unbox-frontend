@@ -34,7 +34,7 @@ function SixtysecondsSection() {
                 60
             </h1>
             <p className="text-white font-heading tracking-wider text-3xl md:text-4xl lg:text-5xl uppercase max-w-xl">
-                Seconds.<br/> That's the rule.
+                Seconds.<br/> That&apos;s the rule.
             </p>
         </div>
 

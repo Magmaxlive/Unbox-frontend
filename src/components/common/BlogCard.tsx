@@ -1,4 +1,4 @@
-import Image from "next/image"
+import ContentImage from "./ContentImage"
 import Link from "next/link"
 import type { PublicBlog } from "@/types/api"
 import { formatDate } from "@/lib/format"
@@ -12,15 +12,12 @@ function BlogCard({blog}:{blog:PublicBlog}) {
             style={category ? {backgroundColor : category.color_hex} : undefined}
         >
 
-        {cover_image && (
-            <Image
-                src={cover_image.url}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-        )}
+        <ContentImage
+            image={cover_image}
+            alt=""
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+        />
 
         {category && (
             <span className="absoulute bottom-3 left-3 px-2 py-1 font-heading text-xs uppercase tracking-wider"

@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import ContentImage from '@/components/common/ContentImage'
 import Link from 'next/link'
 import BlogCard from '@/components/common/BlogCard'
 import type { Metadata } from 'next'
@@ -6,7 +6,7 @@ import JsonLd from '@/components/seo/JsonLd'
 import { getBlog } from '@/lib/data'
 import { formatDate } from '@/lib/format'
 import { seoFields } from '@/lib/seo'
-import { SITE_NAME,absoluteUrl } from '@/lib/site'
+import { DEFAULT_OG_IMAGE,SITE_NAME,absoluteUrl } from '@/lib/site'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -53,7 +53,7 @@ export default async function BlogPage({ params }: Props) {
                 '@type': 'Article',
                 headline: blog.title,
                 description: blog.excerpt || undefined,
-                image: blog.cover_image ? [blog.cover_image.url] : undefined,
+                image: [blog.cover_image?.url ?? absoluteUrl(DEFAULT_OG_IMAGE)],
                 datePublished: blog.published_at,
                 dateModified: blog.updated_at,
                 author: { '@type': 'Person', name: blog.contributor_name },
@@ -89,18 +89,14 @@ export default async function BlogPage({ params }: Props) {
             </p>
           </header>
 
-          {cover_image && (
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-ink/10">
-              <Image
-                src={cover_image.url}
-                alt={cover_image.alt_text || blog.title}
-                fill
-                priority
-                sizes="(min-width: 768px) 768px, 100vw"
-                className="object-cover"
-              />
-            </div>
-          )}
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-ink/10">
+            <ContentImage
+              image={cover_image}
+              alt={cover_image?.alt_text || blog.title}
+              preload
+              sizes="(min-width: 768px) 768px, 100vw"
+            />
+          </div>
 
           {/* Django cleans this HTML (nh3) when the blog is saved, so it is safe to render. */}
           <div

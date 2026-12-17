@@ -8,7 +8,7 @@ import type { PublicVideoDetail } from '@/types/api'
 import type { Metadata } from 'next'
 import JsonLd from '@/components/seo/JsonLd'
 import { getVideo } from '@/lib/data'
-import { SITE_NAME,absoluteUrl } from '@/lib/site'
+import { DEFAULT_OG_IMAGE,SITE_NAME,absoluteUrl } from '@/lib/site'
 import { seoFields } from '@/lib/seo'
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -118,7 +118,8 @@ export default async function VideoPage({ params }: Props) {
                 '@type': 'VideoObject',
                 name: video.title,
                 description: video.description || video.summary || video.title,
-                thumbnailUrl: video.thumbnail ? [video.thumbnail.url] : undefined,
+                // required for video rich results: the site image if it has none
+                thumbnailUrl: [video.thumbnail?.url ?? absoluteUrl(DEFAULT_OG_IMAGE)],
                 uploadDate: video.published_at,
                 duration: isoDuration(video.duration),
                 contentUrl: video.player?.type === 'file' ? video.player.mp4_url : undefined,

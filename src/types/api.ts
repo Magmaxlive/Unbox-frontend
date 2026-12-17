@@ -1,7 +1,7 @@
 export type MediaImage = {
     id: string
-    url: string
-    thumbnail_url : string
+    url: string | null            // null if the image isn't ready
+    thumbnail_url : string | null
     width : number | null
     height : number | null
     alt_text : string
@@ -49,6 +49,9 @@ export type PublicBlog = {
 
 export type HomeResponse = {
     latest_videos : PublicVideo[]
+    // the home page's videos: featured first (in the admins' order), then the latest; up to 4.
+    // Optional so the page still works against an API that doesn't send it yet.
+    featured_videos? : PublicVideo[]
     latest_blogs : PublicBlog[]
     categories : PublicCategoryWithCounts[]
 }
